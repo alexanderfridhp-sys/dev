@@ -10,6 +10,10 @@ cm_header() {
     echo
 }
 
+# ============================================================
+# Environments
+# ============================================================
+
 cm_environment_menu() {
     while true; do
         cm_header "ENVIRONMENTS"
@@ -51,6 +55,10 @@ cm_environment_menu() {
     done
 }
 
+# ============================================================
+# CM Clients
+# ============================================================
+
 cm_clients_menu() {
     while true; do
         cm_header "CM CLIENTS"
@@ -66,17 +74,33 @@ cm_clients_menu() {
 
         case "$choice" in
             1)
-                /opt/cm/clients/bin/administrators_workbench.sh
+                /opt/cm/clients/bin/administrators_workbench.sh \
+                    >/dev/null 2>&1 &
+
+                echo
+                echo "  ✅ Administrators Workbench started"
                 ;;
+
             2)
-                /opt/cm/clients/bin/certificate_controller.sh
+                /opt/cm/clients/bin/certificate_controller.sh \
+                    >/dev/null 2>&1 &
+
+                echo
+                echo "  ✅ Certificate Controller started"
                 ;;
+
             3)
-                /opt/cm/clients/bin/registration_authority.sh
+                /opt/cm/clients/bin/registration_authority.sh \
+                    >/dev/null 2>&1 &
+
+                echo
+                echo "  ✅ Registration Authority started"
                 ;;
+
             b|B)
                 return
                 ;;
+
             *)
                 echo
                 echo "  ❌ Invalid selection"
@@ -84,6 +108,10 @@ cm_clients_menu() {
         esac
     done
 }
+
+# ============================================================
+# SSH
+# ============================================================
 
 cm_ssh_menu() {
     while true; do
@@ -113,9 +141,11 @@ cm_ssh_menu() {
                     echo "  ssh alex@$CM_HOST"
                 fi
                 ;;
+
             b|B)
                 return
                 ;;
+
             *)
                 echo
                 echo "  ❌ Invalid selection"
@@ -123,6 +153,10 @@ cm_ssh_menu() {
         esac
     done
 }
+
+# ============================================================
+# Git
+# ============================================================
 
 cm_git_menu() {
     while true; do
@@ -142,18 +176,23 @@ cm_git_menu() {
             1)
                 git -C ~/dev status
                 ;;
+
             2)
                 git -C ~/dev pull
                 ;;
+
             3)
                 git -C ~/dev log --oneline --graph --decorate -10
                 ;;
+
             4)
                 git -C ~/dev push
                 ;;
+
             b|B)
                 return
                 ;;
+
             *)
                 echo
                 echo "  ❌ Invalid selection"
@@ -161,6 +200,10 @@ cm_git_menu() {
         esac
     done
 }
+
+# ============================================================
+# Main Menu
+# ============================================================
 
 cm_menu() {
     while true; do
@@ -188,19 +231,24 @@ cm_menu() {
             1)
                 cm_clients_menu
                 ;;
+
             2)
                 cm_environment_menu
                 ;;
+
             3)
                 cm_ssh_menu
                 ;;
+
             4)
                 cm_git_menu
                 ;;
+
             q|Q)
                 echo
                 return
                 ;;
+
             *)
                 echo
                 echo "  ❌ Invalid selection"
